@@ -18,6 +18,7 @@ export default async function Page() {
   await Promise.all([
     prefetchShell(qc),
     qc.prefetchQuery(queries.heroSettings()),
+    qc.prefetchQuery(queries.whyChoose()),
     qc.prefetchQuery(queries.featuredProducts()),
   ]);
   return (

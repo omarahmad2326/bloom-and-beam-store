@@ -1,9 +1,10 @@
 import { Link } from '@/lib/router';
 import { Button } from '@/components/ui/button';
 import { QuoteButton } from '@/components/QuoteButton';
-import { ArrowRight, Shield, CheckCircle, Truck } from 'lucide-react';
+import { ArrowRight, Shield } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { queries } from '@/queries';
+import { homeIcon } from '@/lib/homeIcons';
 import { resolveAlt } from '@/lib/imageAlt';
 
 interface HeroSettings {
@@ -35,12 +36,6 @@ const defaultHeroSettings: HeroSettings = {
     { icon: 'Truck', text: 'Free Shipping' },
     { icon: 'Shield', text: 'FDA Approved' }
   ]
-};
-
-const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  CheckCircle,
-  Truck,
-  Shield
 };
 
 export function Hero() {
@@ -96,7 +91,7 @@ export function Hero() {
             {/* Trust Badges */}
             <div className="grid grid-cols-3 gap-6 pt-8 border-t opacity-0 animate-fade-in-up animation-delay-400" style={{ animationFillMode: 'forwards' }}>
               {settings.trust_badges.map((badge, i) => {
-                const IconComponent = iconMap[badge.icon] || Shield;
+                const IconComponent = homeIcon(badge.icon);
                 return (
                   <div key={i} className="flex flex-col items-center text-center gap-2">
                     <IconComponent className="h-6 w-6 text-primary" />

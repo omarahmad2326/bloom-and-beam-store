@@ -13,6 +13,8 @@ import { Save, Plus, Trash2 } from 'lucide-react';
 import AdminLayout from './AdminLayout';
 import { useAuth } from '@/hooks/useAuth';
 import ImageUpload from '@/components/admin/ImageUpload';
+import { IconSelect } from '@/components/admin/IconSelect';
+import { WhyChooseEditor } from '@/components/admin/WhyChooseEditor';
 
 interface HeroSettings {
   badge: string;
@@ -206,6 +208,7 @@ export default function AdminSettings() {
         <Tabs defaultValue="hero" className="space-y-6">
           <TabsList>
             <TabsTrigger value="hero">Hero Section</TabsTrigger>
+            <TabsTrigger value="why-choose">Why Choose Us</TabsTrigger>
             <TabsTrigger value="testimonials">Testimonials</TabsTrigger>
             <TabsTrigger value="partners">Partners</TabsTrigger>
           </TabsList>
@@ -302,18 +305,14 @@ export default function AdminSettings() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Trust Badges</CardTitle>
+                <CardTitle>Trust Badges (Below Hero Buttons)</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 {heroSettings.trust_badges.map((badge, index) => (
                   <div key={index} className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label>Icon (CheckCircle, Truck, Shield)</Label>
-                      <Input
-                        value={badge.icon}
-                        onChange={(e) => updateTrustBadge(index, 'icon', e.target.value)}
-                        placeholder="CheckCircle"
-                      />
+                      <Label htmlFor={`badge_icon_${index}`}>Icon</Label>
+                      <IconSelect id={`badge_icon_${index}`} value={badge.icon} onChange={(icon) => updateTrustBadge(index, 'icon', icon)} />
                     </div>
                     <div className="space-y-2">
                       <Label>Text</Label>
@@ -332,6 +331,11 @@ export default function AdminSettings() {
               <Save className="h-4 w-4 mr-2" />
               {saving ? 'Saving...' : 'Save Hero Settings'}
             </Button>
+          </TabsContent>
+
+          {/* Stays mounted so unsaved edits survive switching tabs, like the other tabs. */}
+          <TabsContent value="why-choose" forceMount className="data-[state=inactive]:hidden">
+            <WhyChooseEditor />
           </TabsContent>
 
           {/* Testimonials Tab */}
