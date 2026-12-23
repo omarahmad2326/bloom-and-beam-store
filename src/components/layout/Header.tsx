@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from '@/lib/router';
-import { Menu, X, ShoppingCart, Phone, Search, User, LogOut, ChevronDown, Package, Settings } from 'lucide-react';
+import { Menu, X, ShoppingCart, Search, User, LogOut, ChevronDown, Package, Settings } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { QuoteButton } from '@/components/QuoteButton';
@@ -10,8 +10,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { queries } from '@/queries';
-import { telHref, FALLBACK_PHONE } from '@/components/CallButton';
-import { useContactInfo } from '@/hooks/useContactInfo';
+import { TopBar } from './TopBar';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -48,8 +47,6 @@ const aboutBedmedLinks = [
 ];
 
 export function Header() {
-  const { contactInfo } = useContactInfo();
-  const topBarPhone = contactInfo.phone?.trim() || FALLBACK_PHONE;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isMobileHospitalBedsOpen, setIsMobileHospitalBedsOpen] = useState(false);
   const [isMobileStretchersOpen, setIsMobileStretchersOpen] = useState(false);
@@ -82,18 +79,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      {/* Top Bar */}
-      <div className="bg-primary text-primary-foreground py-2">
-        <div className="container flex justify-between items-center text-sm">
-          <a href={telHref(topBarPhone)} className="flex items-center gap-2 hover:underline underline-offset-2">
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>Call Us: {topBarPhone}</span>
-          </a>
-          <div className="hidden md:block">
-            <span>Free Shipping on Orders Over $1,000</span>
-          </div>
-        </div>
-      </div>
+      <TopBar />
 
       {/* Main Header */}
       <div className="glass border-b">

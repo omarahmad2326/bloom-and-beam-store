@@ -10,6 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 import { defaultContactInfo, type ContactInfo } from '@/lib/contactInfo';
 import { FOOTER_SETTINGS_KEY, withFooterDefaults } from '@/lib/footer';
+import { TOP_BAR_SETTINGS_KEY, withTopBarDefaults } from '@/lib/topBar';
 import { ABOUT_SETTINGS_KEY, withAboutDefaults } from '@/lib/aboutPage';
 import { CONTACT_SETTINGS_KEY, withContactDefaults } from '@/lib/contactPage';
 import { SEO_SETTINGS_KEY, withSeoDefaults } from '@/lib/seoSettings';
@@ -46,6 +47,13 @@ export const queries = {
       queryKey: ['site-setting', SEO_SETTINGS_KEY],
       staleTime: 5 * MINUTE,
       queryFn: async () => withSeoDefaults(await siteSettingValue(SEO_SETTINGS_KEY)),
+    }),
+
+  topBar: () =>
+    queryOptions({
+      queryKey: ['site-setting', TOP_BAR_SETTINGS_KEY],
+      staleTime: 5 * MINUTE,
+      queryFn: async () => withTopBarDefaults(await siteSettingValue(TOP_BAR_SETTINGS_KEY)),
     }),
 
   footer: () =>

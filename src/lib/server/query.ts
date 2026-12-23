@@ -15,6 +15,7 @@ export async function prefetchShell(qc: QueryClient) {
   await Promise.all([
     qc.prefetchQuery(queries.contactInfo()),
     qc.prefetchQuery(queries.homeMenu()),
+    qc.prefetchQuery(queries.topBar()),
     qc.prefetchQuery(queries.footer()),
     qc.prefetchQuery(queries.footerPages()),
   ]);

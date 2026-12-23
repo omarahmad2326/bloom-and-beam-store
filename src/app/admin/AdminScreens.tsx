@@ -27,6 +27,7 @@ export const ADMIN_SCREENS = {
   about: dynamic(() => import('@/views/admin/AdminAboutPage'), { ssr: false, loading }),
   'contact-page': dynamic(() => import('@/views/admin/AdminContactPage'), { ssr: false, loading }),
   pages: dynamic(() => import('@/views/admin/AdminPages'), { ssr: false, loading }),
+  'top-bar': dynamic(() => import('@/views/admin/AdminTopBar'), { ssr: false, loading }),
   footer: dynamic(() => import('@/views/admin/AdminFooter'), { ssr: false, loading }),
   media: dynamic(() => import('@/views/admin/AdminMedia'), { ssr: false, loading }),
   seo: dynamic(() => import('@/views/admin/AdminSeo'), { ssr: false, loading }),
